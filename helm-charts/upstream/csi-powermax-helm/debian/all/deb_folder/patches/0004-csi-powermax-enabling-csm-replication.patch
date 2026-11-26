@@ -16,7 +16,7 @@ diff --git a/charts/csi-powermax/templates/controller.yaml b/charts/csi-powermax
 index fc446c8..748ed1a 100644
 --- a/charts/csi-powermax/templates/controller.yaml
 +++ b/charts/csi-powermax/templates/controller.yaml
-@@ -81,7 +81,7 @@ rules:
+@@ -84,7 +84,7 @@ rules:
      resources: ["customresourcedefinitions"]
      verbs: ["create", "list", "watch", "delete"]
  # below for dell-csi-replicator
@@ -25,7 +25,7 @@ index fc446c8..748ed1a 100644
    - apiGroups: ["replication.storage.dell.com"]
      resources: ["dellcsireplicationgroups"]
      verbs: ["create", "delete", "get", "list", "patch", "update", "watch"]
-@@ -303,7 +303,7 @@ spec:
+@@ -423,7 +423,7 @@ spec:
                mountPath: /var/run/csi
          {{- end }}
          {{- end }}
@@ -38,7 +38,7 @@ diff --git a/charts/csi-powermax/values.yaml b/charts/csi-powermax/values.yaml
 index 52be649..de88802 100644
 --- a/charts/csi-powermax/values.yaml
 +++ b/charts/csi-powermax/values.yaml
-@@ -97,6 +97,10 @@ version: "v2.16.2"
+@@ -147,6 +147,10 @@ version: "v2.16.2"
  # customDriverName: If enabled, sets the driver name to the
  # value provided to its value field with namespace prefixed to it.
 

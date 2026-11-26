@@ -1,15 +1,15 @@
 ---
 debname: csi-powermax-helm
-debver: 2.16-2
+debver: 2.18-0
 dl_path:
-  name: csi-powermax-2.16.2.tar.gz
-  url: https://github.com/dell/helm-charts/archive/csi-powermax-2.16.2.tar.gz
-  sha256sum: fe80af999cf29f2d5a4bbe2ef6472f0c1f5c5d678dd448bc447f825d3cdace31
+  name: csi-powermax-2.18.0.tar.gz
+  url: https://github.com/dell/helm-charts/archive/csi-powermax-2.18.0.tar.gz
+  sha256sum: 7229c5a561f0522e7bc8c3abd00946f26064c8af4d053c6d82cd0b55a0c2fa2b
 src_files:
   - csi-powermax-helm/files/Makefile
 revision:
   dist: $STX_DIST
   stx_patch: 12
   GITREVCOUNT:
-    BASE_SRCREV: 2ada7c5e0994e87370d4d8d6d0716d93231f5e55
+    BASE_SRCREV: 28da69ab6628ce49444f164bbfb4d6c30397ad87
     SRC_DIR: ${MY_REPO}/stx/app-dell-storage/helm-charts/upstream/csi-powermax-helm

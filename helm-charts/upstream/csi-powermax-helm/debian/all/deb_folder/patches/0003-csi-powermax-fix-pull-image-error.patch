@@ -15,30 +15,30 @@ Signed-off-by: Alyson Deives Pereira <alyson.deivespereira@windriver.com>
  2 files changed, 4 insertions(+)
 
 diff --git a/charts/csi-powermax/templates/controller.yaml b/charts/csi-powermax/templates/controller.yaml
-index 70c1e1d..fc446c8 100644
+index b63700f..91047e1 100644
 --- a/charts/csi-powermax/templates/controller.yaml
 +++ b/charts/csi-powermax/templates/controller.yaml
-@@ -14,6 +14,8 @@ metadata:
-   {{- else }}
-   name: {{ .Release.Name }}-controller
-   {{- end }}
+@@ -5,6 +5,8 @@ kind: ServiceAccount
+ metadata:
+   name: {{.Release.Name}}-controller
+   namespace: {{ .Release.Namespace }}
 +imagePullSecrets:
 +  - name: default-registry-key
- rules:
-   - apiGroups: [""]
-     resources: ["events"]
+ ---
+ kind: ClusterRole
+ apiVersion: rbac.authorization.k8s.io/v1
 diff --git a/charts/csi-powermax/templates/node.yaml b/charts/csi-powermax/templates/node.yaml
-index 9c68d74..51fdbc0 100644
+index 04688fd..1e1c48c 100644
 --- a/charts/csi-powermax/templates/node.yaml
 +++ b/charts/csi-powermax/templates/node.yaml
-@@ -14,6 +14,8 @@ metadata:
-   {{- else }}
-   name: {{ .Release.Name }}-node
-   {{- end }}
+@@ -5,6 +5,8 @@ kind: ServiceAccount
+ metadata:
+   name: {{.Release.Name}}-node
+   namespace: {{ .Release.Namespace }}
 +imagePullSecrets:
 +  - name: default-registry-key
- rules:
-   - apiGroups: [""]
-     resources: ["nodes"]
+ ---
+ kind: ClusterRole
+ apiVersion: rbac.authorization.k8s.io/v1
 --
 2.34.1

@@ -8,15 +8,15 @@ following the expected format used by kube_app.
 
 Signed-off-by: Alyson Deives Pereira <alyson.deivespereira@windriver.com>
 ---
- charts/csi-powermax/templates/controller.yaml | 22 +++++++++----------
- charts/csi-powermax/templates/node.yaml       | 10 ++++-----
- 2 files changed, 16 insertions(+), 16 deletions(-)
+ charts/csi-powermax/templates/controller.yaml |   24 ++++++++++++------------
+ charts/csi-powermax/templates/node.yaml       |   10 +++++-----
+ 2 files changed, 17 insertions(+), 17 deletions(-)
 
 diff --git a/charts/csi-powermax/templates/controller.yaml b/charts/csi-powermax/templates/controller.yaml
-index 3e6d54a..70c1e1d 100644
+index 202aca3..b63700f 100644
 --- a/charts/csi-powermax/templates/controller.yaml
 +++ b/charts/csi-powermax/templates/controller.yaml
-@@ -211,7 +211,7 @@ spec:
+@@ -266,7 +266,7 @@ spec:
          {{- if hasKey .Values "podmon" }}
          {{- if eq .Values.podmon.enabled true }}
          - name: podmon
@@ -25,7 +25,7 @@ index 3e6d54a..70c1e1d 100644
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            args:
              {{- toYaml .Values.podmon.controller.args | nindent 12 }}
-@@ -236,7 +236,7 @@ spec:
+@@ -316,7 +316,7 @@ spec:
                  {{- end }}
                  {{- end }}
          - name: attacher
@@ -34,7 +34,7 @@ index 3e6d54a..70c1e1d 100644
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            args:
              - "--csi-address=$(ADDRESS)"
-@@ -251,7 +251,7 @@ spec:
+@@ -331,7 +331,7 @@ spec:
              - name: socket-dir
                mountPath: /var/run/csi
          - name: provisioner
@@ -43,16 +43,25 @@ index 3e6d54a..70c1e1d 100644
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            args:
              - "--csi-address=$(ADDRESS)"
-@@ -284,7 +284,7 @@ spec:
-         {{- if hasKey .Values.controller "snapshot" }}
+@@ -365,7 +365,7 @@ spec:
          {{- if eq .Values.controller.snapshot.enabled true }}
+         {{- $vgsnapshotEnabled := include "csi-powermax.isVgsnapshotEnabled" . | eq "true" }}
          - name: snapshotter
 -          image: {{ required "Must provide the CSI snapshotter container image." .Values.images.snapshotter.image }}
 +          image: {{ required "Must provide the CSI snapshotter container image." .Values.controller.snapshot.image }}
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            args:
              - "--csi-address=$(ADDRESS)"
-@@ -303,7 +303,7 @@ spec:
+@@ -386,7 +386,7 @@ spec:
+         {{- if hasKey .Values.controller "csiAddonsReplication" }}
+         {{- if eq .Values.controller.csiAddonsReplication.enabled true}}
+         - name: csi-addons
+-          image: {{ required "Must provide the CSI Addons sidecar container image." .Values.images.csiAddons.image }}
++          image: {{ required "Must provide the CSI Addons sidecar container image." .Values.controller.csiAddonsReplication.image }}
+           imagePullPolicy: {{ .Values.imagePullPolicy }}
+           args:
+             - "--node-id=$(KUBE_NODE_NAME)"
+@@ -423,7 +423,7 @@ spec:
          {{- end }}
          {{- if eq .Values.replication.enabled true}}
          - name: dell-csi-replicator
@@ -61,7 +70,7 @@ index 3e6d54a..70c1e1d 100644
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            args:
              - "--csi-address=$(ADDRESS)"
-@@ -329,7 +329,7 @@ spec:
+@@ -476,7 +476,7 @@ spec:
          {{- end }}
          {{- if eq .Values.migration.enabled true}}
          - name: dell-csi-migrator
@@ -70,7 +79,7 @@ index 3e6d54a..70c1e1d 100644
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            args:
              - "--csi-address=$(ADDRESS)"
-@@ -355,7 +355,7 @@ spec:
+@@ -502,7 +502,7 @@ spec:
          {{- if hasKey .Values.controller "resizer" }}
          {{- if eq .Values.controller.resizer.enabled true }}
          - name: resizer
@@ -79,7 +88,7 @@ index 3e6d54a..70c1e1d 100644
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            args:
              - "--csi-address=$(ADDRESS)"
-@@ -374,7 +374,7 @@ spec:
+@@ -522,7 +522,7 @@ spec:
          {{- if eq .Values.authorization.enabled true }}
          - name: karavi-authorization-proxy
            imagePullPolicy: {{ .Values.imagePullPolicy }}
@@ -88,16 +97,16 @@ index 3e6d54a..70c1e1d 100644
            env:
              - name: PROXY_HOST
                value: "{{ .Values.authorization.proxyHost }}"
-@@ -410,7 +410,7 @@ spec:
+@@ -560,7 +560,7 @@ spec:
          {{- if eq .Values.controller.healthMonitor.enabled true }}
          - name: csi-external-health-monitor-controller
            imagePullPolicy: {{ .Values.imagePullPolicy }}
 -          image: {{ required "Must provide the CSI external health monitor controller image." .Values.images.healthmonitor.image }}
-+          image: {{ required "Must provide the CSI external health monitor controller image." .Values.controller.healthmonitor.image }}
++          image: {{ required "Must provide the CSI external health monitor controller image." .Values.controller.healthMonitor.image }}
            args:
              - "--v=5"
              - "--csi-address=$(ADDRESS)"
-@@ -428,7 +428,7 @@ spec:
+@@ -578,7 +578,7 @@ spec:
          {{- end }}
          {{- end }}
          - name: driver
@@ -106,8 +115,8 @@ index 3e6d54a..70c1e1d 100644
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            command: [ "/csi-powermax.sh" ]
            env:
-@@ -567,7 +567,7 @@ spec:
-               mountPath: /app/tls
+@@ -848,7 +848,7 @@ spec:
+             {{- end }}
          {{- if eq .Values.csireverseproxy.deployAsSidecar true }}
          - name: reverseproxy
 -          image: {{ required "Must provided an image for reverseproxy container." .Values.images.csireverseproxy.image }}
@@ -116,10 +125,10 @@ index 3e6d54a..70c1e1d 100644
            env:
                {{- $useRevProxySecret := and (hasKey .Values.global "useSecret") (.Values.global.useSecret | default false) }}
 diff --git a/charts/csi-powermax/templates/node.yaml b/charts/csi-powermax/templates/node.yaml
-index 15c4f32..9c68d74 100644
+index 9bc3813..04688fd 100644
 --- a/charts/csi-powermax/templates/node.yaml
 +++ b/charts/csi-powermax/templates/node.yaml
-@@ -168,7 +168,7 @@ spec:
+@@ -173,7 +173,7 @@ spec:
              capabilities:
                add: [ "SYS_ADMIN" ]
              allowPrivilegeEscalation: true
@@ -128,7 +137,7 @@ index 15c4f32..9c68d74 100644
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            args:
              {{- toYaml .Values.podmon.node.args | nindent 12 }}
-@@ -218,7 +218,7 @@ spec:
+@@ -248,7 +248,7 @@ spec:
              capabilities:
                add: ["SYS_ADMIN"]
              allowPrivilegeEscalation: true
@@ -137,16 +146,16 @@ index 15c4f32..9c68d74 100644
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            command: [ "/csi-powermax.sh" ]
            env:
-@@ -392,7 +392,7 @@ spec:
-             - name: tls-secret
-               mountPath: /app/tls
+@@ -499,7 +499,7 @@ spec:
+               readOnly: true
+             {{- end }}
          - name: registrar
 -          image: {{ required "Must provide the CSI node registrar container image." .Values.images.registrar.image }}
 +          image: {{ required "Must provide the CSI node registrar container image." .Values.node.registrar.image }}
            args:
              - "--v=5"
              - "--csi-address=$(ADDRESS)"
-@@ -422,7 +422,7 @@ spec:
+@@ -529,7 +529,7 @@ spec:
                add: [ "SYS_ADMIN" ]
              allowPrivilegeEscalation: true
            imagePullPolicy: {{ .Values.imagePullPolicy }}
@@ -155,7 +164,7 @@ index 15c4f32..9c68d74 100644
            args:
              - "--csi-address=$(ADDRESS)"
              - "--retry-interval-start=1s"
-@@ -460,7 +460,7 @@ spec:
+@@ -567,7 +567,7 @@ spec:
          {{- if eq .Values.authorization.enabled true }}
          - name: karavi-authorization-proxy
            imagePullPolicy: {{ .Values.imagePullPolicy }}
