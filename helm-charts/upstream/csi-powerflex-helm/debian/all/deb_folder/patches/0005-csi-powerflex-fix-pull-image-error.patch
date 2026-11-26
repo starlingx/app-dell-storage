@@ -18,7 +18,7 @@ diff --git a/charts/csi-vxflexos/templates/controller.yaml b/charts/csi-vxflexos
 index 163bb8c..f63cad8 100644
 --- a/charts/csi-vxflexos/templates/controller.yaml
 +++ b/charts/csi-vxflexos/templates/controller.yaml
-@@ -3,6 +3,8 @@ kind: ServiceAccount
+@@ -5,6 +5,8 @@ kind: ServiceAccount
  metadata:
    name: {{ .Release.Name }}-controller
    namespace: {{ .Release.Namespace }}
