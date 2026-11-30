@@ -10,14 +10,14 @@ to build the package.
 
 Signed-off-by: Alyson Deives Pereira <alyson.deivespereira@windriver.com>
 ---
- charts/csi-powermax/charts/csireverseproxy/values.yaml | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ charts/csi-powermax/charts/csireverseproxy/values.yaml | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/charts/csi-powermax/charts/csireverseproxy/values.yaml b/charts/csi-powermax/charts/csireverseproxy/values.yaml
 index c8f57b5..778f834 100644
 --- a/charts/csi-powermax/charts/csireverseproxy/values.yaml
 +++ b/charts/csi-powermax/charts/csireverseproxy/values.yaml
-@@ -5,3 +5,11 @@ port: 2222
+@@ -5,3 +5,14 @@ port: 2222
  # Don't change this value unless really necessary
  # If this value is modified, then the installation script will have to be modified
  tlsSecret: "csirevproxy-tls-secret"
@@ -27,6 +27,9 @@ index c8f57b5..778f834 100644
 +
 +global:
 +  logLevel:
++  proxyAuthToken:
++    enabled: false
++    secretName: "proxy-auth-token"
 +  storageArrays: []
 +  managementServers: []
 -- 

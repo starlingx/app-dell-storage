@@ -31,7 +31,7 @@ diff --git a/charts/csi-powermax/values.yaml b/charts/csi-powermax/values.yaml
 index 400409e..7b0dfac 100644
 --- a/charts/csi-powermax/values.yaml
 +++ b/charts/csi-powermax/values.yaml
-@@ -106,6 +106,8 @@ csm:
+@@ -156,6 +156,8 @@ csm:
    replication: false
    authorization: false
 
@@ -40,14 +40,14 @@ index 400409e..7b0dfac 100644
  driver:
    # image: Image used for driver container. This shouldn't be changed
    # Allowed values: string
-@@ -220,6 +222,8 @@ controller:
-     # Default value: registry.k8s.io/sig-storage/csi-snapshotter:v8.4.0
-     image: registry.k8s.io/sig-storage/csi-snapshotter:v8.4.0
+@@ -342,6 +344,8 @@ controller:
+     # Default value: registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0
+     image: registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0
 
 +    deletionPolicy: Delete
 +
-   resizer:
-     # enabled: Enable/Disable volume expansion feature
-     # Allowed values:
+     # volumeGroupSnapshot: allows to configure volume group snapshot support
+     # volumeGroupSnapshot CRDs (v1beta2) must be installed before enabling this feature
+   volumeGroupSnapshot:
 --
 2.34.1

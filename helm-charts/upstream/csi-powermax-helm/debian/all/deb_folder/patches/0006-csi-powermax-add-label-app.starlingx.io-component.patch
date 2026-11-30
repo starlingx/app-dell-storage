@@ -20,7 +20,7 @@ diff --git a/charts/csi-powermax/templates/controller.yaml b/charts/csi-powermax
 index 078739b..6abcff0 100644
 --- a/charts/csi-powermax/templates/controller.yaml
 +++ b/charts/csi-powermax/templates/controller.yaml
-@@ -180,6 +180,8 @@ metadata:
+@@ -235,6 +235,8 @@ metadata:
    {{ end }}
  spec:
    replicas: {{ required "Must provide the number of controller instances to create." .Values.controller.controllerCount }}
@@ -29,7 +29,7 @@ index 078739b..6abcff0 100644
    selector:
      matchLabels:
        name: {{ .Release.Name }}-controller
-@@ -189,6 +191,7 @@ spec:
+@@ -244,6 +246,7 @@ spec:
          kubectl.kubernetes.io/default-container: "driver"
        labels:
          name: {{ .Release.Name }}-controller
@@ -41,7 +41,7 @@ diff --git a/charts/csi-powermax/templates/node.yaml b/charts/csi-powermax/templ
 index 9dc631d..efd4ab2 100644
 --- a/charts/csi-powermax/templates/node.yaml
 +++ b/charts/csi-powermax/templates/node.yaml
-@@ -140,6 +140,7 @@ spec:
+@@ -145,6 +145,7 @@ spec:
          kubectl.kubernetes.io/default-container: "driver"
        labels:
          app: {{ .Release.Name }}-node
@@ -53,10 +53,10 @@ diff --git a/charts/csi-powermax/values.yaml b/charts/csi-powermax/values.yaml
 index b13c525..a2e2e8d 100644
 --- a/charts/csi-powermax/values.yaml
 +++ b/charts/csi-powermax/values.yaml
-@@ -580,3 +580,6 @@ podmon:
-       - "--driver-config-params=/powermax-config-params/driver-config-params.yaml"
-       - "--driverPodLabelValue=dell-storage"
-       - "--ignoreVolumelessPods=false"
+@@ -951,3 +951,6 @@ metrics:
+     # Labels: {array_id, srp_id}.
+     # Type: integer — Default: 80
+     srpSnapshotCapacityWarning: 80
 +
 +labels:
 +  isApplication: false

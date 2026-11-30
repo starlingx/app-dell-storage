@@ -57,7 +57,7 @@ diff --git a/charts/csi-powermax/templates/controller.yaml b/charts/csi-powermax
 index 748ed1a..078739b 100644
 --- a/charts/csi-powermax/templates/controller.yaml
 +++ b/charts/csi-powermax/templates/controller.yaml
-@@ -173,7 +173,7 @@ metadata:
+@@ -228,7 +228,7 @@ metadata:
    name: {{ .Release.Name }}-controller
    namespace: {{ .Release.Namespace }}
    {{- if hasKey .Values "authorization" }}
@@ -66,7 +66,7 @@ index 748ed1a..078739b 100644
    annotations:
        com.dell.karavi-authorization-proxy: "true"
    {{ end }}
-@@ -373,7 +373,7 @@ spec:
+@@ -521,7 +521,7 @@ spec:
          {{- end }}
          {{- end }}
          {{- if hasKey .Values "authorization" }}
@@ -75,7 +75,7 @@ index 748ed1a..078739b 100644
          - name: karavi-authorization-proxy
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            image: {{ required "Must provide the authorization sidecar container image." .Values.authorization.image }}
-@@ -387,12 +387,12 @@ spec:
+@@ -535,12 +535,12 @@ spec:
              - name: ACCESS_TOKEN
                valueFrom:
                  secretKeyRef:
@@ -90,9 +90,9 @@ index 748ed1a..078739b 100644
                    key: refresh
            volumeMounts:
              {{- if $authorizationConfigSecret }}
-@@ -637,14 +637,14 @@ spec:
-           configMap:
-             name: {{ .Release.Name }}-config-params
+@@ -944,16 +944,16 @@ spec:
+             secretName: {{ .Values.global.proxyAuthToken.secretName }}
+         {{- end }}
          {{- if hasKey .Values "authorization" }}
 -        {{- if eq .Values.authorization.enabled true }}
 +        {{- if or .Values.authorization.enabled .Values.csm.authorization }}
@@ -102,17 +102,19 @@ index 748ed1a..078739b 100644
 -            secretName: karavi-authorization-config
 +            secretName: {{ .Release.Name }}-authorization-config
          {{- end }}
+         {{- if not .Values.authorization.skipCertificateValidation }}
          - name: proxy-server-root-certificate
            secret:
 -            secretName: proxy-server-root-certificate
 +            secretName: {{ .Release.Name }}-proxy-server-root-certificate
-         {{ end }}
-         {{ end }}
+         {{- end }}
+         {{- end }}
+         {{- end }}
 diff --git a/charts/csi-powermax/templates/node.yaml b/charts/csi-powermax/templates/node.yaml
 index 51fdbc0..9dc631d 100644
 --- a/charts/csi-powermax/templates/node.yaml
 +++ b/charts/csi-powermax/templates/node.yaml
-@@ -125,7 +125,7 @@ metadata:
+@@ -130,7 +130,7 @@ metadata:
    name: {{ .Release.Name }}-node
    namespace: {{ .Release.Namespace }}
    {{- if hasKey .Values "authorization" }}
@@ -121,7 +123,7 @@ index 51fdbc0..9dc631d 100644
    annotations:
      com.dell.karavi-authorization-proxy: "true"
    {{- end }}
-@@ -459,7 +459,7 @@ spec:
+@@ -566,7 +566,7 @@ spec:
          {{ end }}
          {{ end }}
          {{- if hasKey .Values "authorization" }}
@@ -130,7 +132,7 @@ index 51fdbc0..9dc631d 100644
          - name: karavi-authorization-proxy
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            image: {{ required "Must provide the authorization sidecar container image." .Values.authorization.image }}
-@@ -473,12 +473,12 @@ spec:
+@@ -580,12 +580,12 @@ spec:
              - name: ACCESS_TOKEN
                valueFrom:
                  secretKeyRef:
@@ -145,7 +147,7 @@ index 51fdbc0..9dc631d 100644
                    key: refresh
            volumeMounts:
              {{- if $authorizationConfigSecret }}
-@@ -554,15 +554,15 @@ spec:
+@@ -663,16 +663,16 @@ spec:
        {{- end }}
        {{- end }}
        {{- if hasKey .Values "authorization" }}
@@ -157,13 +159,14 @@ index 51fdbc0..9dc631d 100644
 -            secretName: karavi-authorization-config
 +            secretName: {{ .Release.Name }}-authorization-config
          {{- end }}
+         {{- if not .Values.authorization.skipCertificateValidation }}
          - name: proxy-server-root-certificate
            secret:
 -            secretName: proxy-server-root-certificate
 +            secretName: {{ .Release.Name }}-proxy-server-root-certificate
+         {{- end }}
        {{ end }}
        {{ end }}
-         - name: usr-bin
 diff --git a/charts/csi-powermax/templates/proxy-authz-tokens.yaml b/charts/csi-powermax/templates/proxy-authz-tokens.yaml
 new file mode 100644
 index 0000000..159e0df
@@ -199,7 +202,7 @@ diff --git a/charts/csi-powermax/values.yaml b/charts/csi-powermax/values.yaml
 index de88802..b13c525 100644
 --- a/charts/csi-powermax/values.yaml
 +++ b/charts/csi-powermax/values.yaml
-@@ -100,6 +100,7 @@ version: "v2.16.2"
+@@ -150,6 +150,7 @@ version: "v2.16.2"
  # CSM Control
  csm:
    replication: false
@@ -207,9 +210,9 @@ index de88802..b13c525 100644
 
  driver:
    # image: Image used for driver container. This shouldn't be changed
-@@ -107,6 +108,12 @@ driver:
+@@ -157,6 +158,12 @@ driver:
    # Default value: quay.io/dell/container-storage-modules/csi-powermax:v2.15.0
-   image: quay.io/dell/container-storage-modules/csi-powermax:v2.16.2
+   image: quay.io/dell/container-storage-modules/csi-powermax:v2.18.0
 
 +  configs:
 +
@@ -220,7 +223,7 @@ index de88802..b13c525 100644
  # e.g, namespace.csi-powermax
  # Default value: None
  # Examples: "namespace.dellemc-array", "namespace.powermaxarray"
-@@ -537,6 +544,10 @@ vSphere:
+@@ -740,6 +747,10 @@ vSphere:
    # vCenterCredSecret: secret name for the vCenter credentials
    vCenterCredSecret: vcenter-creds
 
@@ -230,6 +233,6 @@ index de88802..b13c525 100644
 +
  # Enable this feature only after contact support for additional information
  podmon:
-   image: quay.io/dell/container-storage-modules/podmon:v1.15.0
+   image: quay.io/dell/container-storage-modules/podmon:v1.17.0
 --
 2.34.1

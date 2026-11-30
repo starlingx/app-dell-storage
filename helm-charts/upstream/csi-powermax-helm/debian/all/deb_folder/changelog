@@ -1,3 +1,9 @@
+csi-powermax-helm (2.18-0) unstable; urgency=medium
+
+  * New upstream release 2.18-0
+
+ -- Gabriel Diniz Cremel <Gabriel.DinizCremel@windriver.com>  Mon, 19 Oct 2026 19:06:29 +0000
+
 csi-powermax-helm (2.16-2) unstable; urgency=medium
 
   * New upstream release 2.16-2
