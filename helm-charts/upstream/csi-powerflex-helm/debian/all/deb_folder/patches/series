@@ -11,4 +11,3 @@
 0011-csi-powerflex-add-proxy-secret-in-templates.patch
 0012-csi-powerflex-add-proxy-authz-token-template.patch
 0013-csi-powerflex-duplicate-driver-config-map.patch
-0014-csi-powerflex-make-sure-opt-emc-is-created.patch

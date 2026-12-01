@@ -27,7 +27,7 @@ index 039f254..cbc0e85 100644
      verbs: ["get", "list", "watch", "patch"]
  {{- else }}
      verbs: ["get", "list", "watch"]
-@@ -41,7 +41,7 @@ rules:
+@@ -44,7 +44,7 @@ rules:
    - apiGroups: [ "storage.k8s.io" ]
      resources: [ "volumeattachments" ]
  {{- if hasKey .Values "podmon" }}
@@ -36,7 +36,7 @@ index 039f254..cbc0e85 100644
      verbs: ["get", "list", "watch", "patch", "delete"]
  {{- else }}
      verbs: ["get", "list", "watch", "patch"]
-@@ -56,7 +56,7 @@ rules:
+@@ -59,7 +59,7 @@ rules:
    - apiGroups: [ "" ]
      resources: [ "pods" ]
      {{- if hasKey .Values "podmon" }}
@@ -45,7 +45,7 @@ index 039f254..cbc0e85 100644
      verbs: [ "get", "list", "watch", "delete" ]
      {{- else }}
      verbs: [ "get", "list", "watch" ]
-@@ -222,7 +222,7 @@ spec:
+@@ -224,7 +224,7 @@ spec:
        {{- end }}
        containers:
  {{- if hasKey .Values "podmon" }}
@@ -54,7 +54,7 @@ index 039f254..cbc0e85 100644
          - name: podmon
            image: {{ required "Must provide the podmon container image." .Values.podmon.image }}
            imagePullPolicy: {{ .Values.imagePullPolicy }}
-@@ -471,7 +471,7 @@ spec:
+@@ -515,7 +515,7 @@ spec:
              {{- if hasKey .Values "podmon" }}
              - name: X_CSI_PODMON_ENABLED
                value: "{{ .Values.podmon.enabled }}"
@@ -80,7 +80,7 @@ diff --git a/charts/csi-vxflexos/templates/node.yaml b/charts/csi-vxflexos/templ
 index 824e48c..198285a 100644
 --- a/charts/csi-vxflexos/templates/node.yaml
 +++ b/charts/csi-vxflexos/templates/node.yaml
-@@ -46,7 +46,7 @@ rules:
+@@ -39,7 +39,7 @@ rules:
      resources: ["securitycontextconstraints"]
      verbs: ["use"]
  {{- if hasKey .Values "podmon" }}
@@ -89,7 +89,7 @@ index 824e48c..198285a 100644
    - apiGroups: [""]
      resources: ["pods"]
      verbs: ["get", "list", "watch"]
-@@ -71,7 +71,7 @@ roleRef:
+@@ -70,7 +70,7 @@ roleRef:
  ---
  # RoleBinding for Driver-specific Role
  {{- if hasKey .Values "podmon" }}
@@ -98,7 +98,7 @@ index 824e48c..198285a 100644
  kind: RoleBinding
  apiVersion: rbac.authorization.k8s.io/v1
  metadata:
-@@ -119,7 +119,7 @@ spec:
+@@ -118,7 +118,7 @@ spec:
      metadata:
        labels:
          app: {{ .Release.Name }}-node
@@ -107,7 +107,7 @@ index 824e48c..198285a 100644
          driver.dellemc.com: dell-storage
  {{- end }}
        annotations:
-@@ -143,7 +143,7 @@ spec:
+@@ -142,7 +142,7 @@ spec:
        {{- end }}
        containers:
  {{- if hasKey .Values "podmon" }}
@@ -116,7 +116,7 @@ index 824e48c..198285a 100644
          - name: podmon
            securityContext:
              privileged: true
-@@ -282,7 +282,7 @@ spec:
+@@ -339,7 +339,7 @@ spec:
              {{- if hasKey .Values "podmon" }}
              - name: X_CSI_PODMON_ENABLED
                value: "{{ .Values.podmon.enabled }}"
@@ -125,7 +125,7 @@ index 824e48c..198285a 100644
                {{- range $key, $value := .Values.podmon.node.args }}
                  {{- if contains "--arrayConnectivityPollRate" $value }}
              - name: X_CSI_PODMON_ARRAY_CONNECTIVITY_POLL_RATE
-@@ -582,7 +582,7 @@ spec:
+@@ -722,7 +722,7 @@ spec:
  {{ end }}
  {{ end }}
  {{- if hasKey .Values "podmon" }}
@@ -138,7 +138,7 @@ diff --git a/charts/csi-vxflexos/values.yaml b/charts/csi-vxflexos/values.yaml
 index 87086d9..6f6889b 100644
 --- a/charts/csi-vxflexos/values.yaml
 +++ b/charts/csi-vxflexos/values.yaml
-@@ -447,6 +447,9 @@ interfaceNames:
+@@ -795,6 +795,9 @@ interfaceNames:
    # worker1: interface1
    # worker2: interface2
 

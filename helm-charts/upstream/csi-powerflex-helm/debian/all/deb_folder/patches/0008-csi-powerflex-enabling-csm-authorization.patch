@@ -64,7 +64,7 @@ diff --git a/charts/csi-vxflexos/values.yaml b/charts/csi-vxflexos/values.yaml
 index aa73058..e7e4b9b 100644
 --- a/charts/csi-vxflexos/values.yaml
 +++ b/charts/csi-vxflexos/values.yaml
-@@ -450,6 +450,7 @@ interfaceNames:
+@@ -798,6 +798,7 @@ interfaceNames:
  csm:
    resiliency: false
    replication: false

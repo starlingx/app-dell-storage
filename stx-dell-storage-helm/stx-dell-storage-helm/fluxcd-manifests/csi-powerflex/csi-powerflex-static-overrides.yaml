@@ -14,18 +14,17 @@ labels:
 
 controller:
   attacher:
-    image: registry.k8s.io/sig-storage/csi-attacher:v4.10.0
+    image: registry.k8s.io/sig-storage/csi-attacher:v4.13.0
   healthMonitor:
-    image: registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.16.0
+    image: registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.18.0
   provisioner:
-    image: registry.k8s.io/sig-storage/csi-provisioner:v6.1.0
+    image: registry.k8s.io/sig-storage/csi-provisioner:v6.3.0
   replication:
-    image: quay.io/dell/container-storage-modules/dell-csi-replicator:v1.14.0
+    image: quay.io/dell/container-storage-modules/dell-csi-replicator:v1.16.0
   resizer:
-    image: registry.k8s.io/sig-storage/csi-resizer:v2.0.0
+    image: registry.k8s.io/sig-storage/csi-resizer:v2.2.1
   snapshot:
-    image: registry.k8s.io/sig-storage/csi-snapshotter:v8.4.0
-    snapNamePrefix: csi-powerflex-snap
+    image: registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0
   volumeNamePrefix: csi-powerflex-vol
   nodeSelector: {"node-role.kubernetes.io/control-plane": ""}
   tolerations:
@@ -38,27 +37,36 @@ controller:
 
 node:
   registrar:
-    image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.15.0
+    image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.0
   powerflexSdc:
-    image: quay.io/dell/storage/powerflex/sdc:5.0
+    image: quay.io/dell/storage/powerflex/sdc:5.1.0.2
   nodeSelector: {"kubernetes.io/os": "linux"}
   tolerations:
     - operator: "Exists"
 
 driver:
-  image: quay.io/dell/container-storage-modules/csi-vxflexos:v2.16.1
-
-vgsnapshotter:
-  image: quay.io/dell/container-storage-modules/csi-volumegroup-snapshotter:v1.8.1
+  image: quay.io/dell/container-storage-modules/csi-vxflexos:v2.18.0
 
 podmon:
-  image: quay.io/dell/container-storage-modules/podmon:v1.15.0
+  image: quay.io/dell/container-storage-modules/podmon:v1.17.0
+  # The chart defaults podmon.metrics.prometheusRule.enabled to TRUE. Setting
+  # podmon.enabled and podmon.metrics.enabled then also emits a
+  # monitoring.coreos.com/v1 PrometheusRule, which needs CRDs from
+  # app-prometheus. That app is not auto-applied, so the apply would fail with
+  # no capability guard. Pinned false to keep enabling podmon metrics a safe
+  # operation; a user override can still turn the rule back on deliberately.
+  # The driver-level metrics.prometheusRule already defaults false.
+  metrics:
+    prometheusRule:
+      enabled: false
 
 authorization:
-  image: quay.io/dell/container-storage-modules/csm-authorization-sidecar:v2.4.0
+  image: quay.io/dell/container-storage-modules/csm-authorization-sidecar:v2.6.0
 
 secret:
 
 storageClasses:
 
 proxyAuthzTokens:
+  access:
+  refresh:

@@ -12,15 +12,15 @@ Signed-off-by: Alyson Deives Pereira <alyson.deivespereira@windriver.com>
  charts/csi-vxflexos/templates/controller.yaml         |  4 ++--
  charts/csi-vxflexos/templates/node.yaml               |  4 ++--
  charts/csi-vxflexos/templates/proxy-authz-tokens.yaml | 10 ++++++++++
- charts/csi-vxflexos/values.yaml                       |  2 ++
- 4 files changed, 16 insertions(+), 4 deletions(-)
+ charts/csi-vxflexos/values.yaml                       |  4 ++++
+ 4 files changed, 18 insertions(+), 4 deletions(-)
  create mode 100644 charts/csi-vxflexos/templates/proxy-authz-tokens.yaml
 
 diff --git a/charts/csi-vxflexos/templates/controller.yaml b/charts/csi-vxflexos/templates/controller.yaml
 index ba684be..6b1947f 100644
 --- a/charts/csi-vxflexos/templates/controller.yaml
 +++ b/charts/csi-vxflexos/templates/controller.yaml
-@@ -403,12 +403,12 @@ spec:
+@@ -451,12 +451,12 @@ spec:
              - name: ACCESS_TOKEN
                valueFrom:
                  secretKeyRef:
@@ -39,7 +39,7 @@ diff --git a/charts/csi-vxflexos/templates/node.yaml b/charts/csi-vxflexos/templ
 index c105345..e03be01 100644
 --- a/charts/csi-vxflexos/templates/node.yaml
 +++ b/charts/csi-vxflexos/templates/node.yaml
-@@ -205,12 +205,12 @@ spec:
+@@ -232,12 +232,12 @@ spec:
              - name: ACCESS_TOKEN
                valueFrom:
                  secretKeyRef:
@@ -66,7 +66,7 @@ index 0000000..38f35cf
 +metadata:
 +  name: {{ .Release.Name}}-proxy-authz-tokens
 +type: Opaque
-+data:
++stringData:
 +  access: {{ .Values.proxyAuthzTokens.access |  default " " | quote}}
 +  refresh: {{ .Values.proxyAuthzTokens.refresh | default " " | quote }}
 +{{- end }}
@@ -74,11 +74,13 @@ diff --git a/charts/csi-vxflexos/values.yaml b/charts/csi-vxflexos/values.yaml
 index de8c352..7e47470 100644
 --- a/charts/csi-vxflexos/values.yaml
 +++ b/charts/csi-vxflexos/values.yaml
-@@ -457,6 +457,8 @@ csm:
+@@ -805,6 +805,10 @@ csm:
  labels:
    isApplication: false
 
 +proxyAuthzTokens:
++  access:
++  refresh:
 +
  storageClasses:
 

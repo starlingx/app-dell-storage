@@ -11,27 +11,27 @@ to build the package.
 
 Signed-off-by: Alyson Deives Pereira <alyson.deivespereira@windriver.com>
 ---
- charts/csi-vxflexos/values.yaml | 103 ++++++++++++++++++++++++++++------------
- 1 file changed, 73 insertions(+), 30 deletions(-)
+ charts/csi-vxflexos/values.yaml |   96 ++++++++++++++++++++++++++++-----------
+ 1 file changed, 68 insertions(+), 28 deletions(-)
 
 diff --git a/charts/csi-vxflexos/values.yaml b/charts/csi-vxflexos/values.yaml
 index 3fb7a2b..87086d9 100644
 --- a/charts/csi-vxflexos/values.yaml
 +++ b/charts/csi-vxflexos/values.yaml
-@@ -1,43 +1,20 @@
+@@ -1,41 +1,20 @@
  ---
  # k8s/driver attributes
 +driverName: "csi-vxflexos.dellemc.com"
 
  # "version" is used to verify the values file matches driver version
  # Not recommend to change
- version: v2.16.1
+ version: v2.18.0
 
 +driver:
 +  # image: Image to use for driver sidecar. This shouldn't be changed
 +  # Allowed values: string
-+  # Default value: quay.io/dell/container-storage-modules/csi-vxflexos:v2.16.1
-+  image: quay.io/dell/container-storage-modules/csi-vxflexos:v2.16.1
++  # Default value: quay.io/dell/container-storage-modules/csi-vxflexos:v2.18.0
++  image: quay.io/dell/container-storage-modules/csi-vxflexos:v2.18.0
 +
  # "images" defines every container images used for the driver and its sidecars.
  #  To use your own images, or a private registry, change the values here.
@@ -39,37 +39,35 @@ index 3fb7a2b..87086d9 100644
 -images:
 -  # "driver" defines the container image, used for the driver container.
 -  driver:
--    image: quay.io/dell/container-storage-modules/csi-vxflexos:v2.16.1
+-    image: quay.io/dell/container-storage-modules/csi-vxflexos:v2.18.0
 -  # "powerflexSdc" defines the SDC image for init container.
 -  powerflexSdc:
--    image: quay.io/dell/storage/powerflex/sdc:5.0
+-    image: quay.io/dell/storage/powerflex/sdc:5.1.0.2
 -  # CSI sidecars
 -  attacher:
--    image: registry.k8s.io/sig-storage/csi-attacher:v4.10.0
+-    image: registry.k8s.io/sig-storage/csi-attacher:v4.13.0
 -  provisioner:
--    image: registry.k8s.io/sig-storage/csi-provisioner:v6.1.0
+-    image: registry.k8s.io/sig-storage/csi-provisioner:v6.3.0
 -  snapshotter:
--    image: registry.k8s.io/sig-storage/csi-snapshotter:v8.4.0
+-    image: registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0
 -  resizer:
--    image: registry.k8s.io/sig-storage/csi-resizer:v2.0.0
+-    image: registry.k8s.io/sig-storage/csi-resizer:v2.2.1
 -  registrar:
--    image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.15.0
+-    image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.0
 -  healthmonitor:
--    image: registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.16.0
+-    image: registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.18.0
 -  # CSM sidecars
 -  replication:
--    image: quay.io/dell/container-storage-modules/dell-csi-replicator:v1.14.0
--  vgsnapshotter:
--    image: quay.io/dell/container-storage-modules/csi-volumegroup-snapshotter:v1.8.1
+-    image: quay.io/dell/container-storage-modules/dell-csi-replicator:v1.16.0
 -  podmon:
--    image: quay.io/dell/container-storage-modules/podmon:v1.15.0
+-    image: quay.io/dell/container-storage-modules/podmon:v1.17.0
 -  authorization:
--    image: quay.io/dell/container-storage-modules/csm-authorization-sidecar:v2.4.0
+-    image: quay.io/dell/container-storage-modules/csm-authorization-sidecar:v2.6.0
 -
  # Represents number of certificate secrets, which user is going to create for ssl authentication. (vxflexos-cert-0..vxflexos-cert-n)
  # If user does not use certificate, set to 0
  certSecretCount: 0
-@@ -145,6 +122,19 @@ podmonAPIPort: 8083
+@@ -191,6 +170,19 @@ podmonAPIPort: 8083
 
  # "controller" allows to configure controller specific parameters
  controller:
@@ -77,122 +75,112 @@ index 3fb7a2b..87086d9 100644
 +  attacher:
 +    # image: Image to use for attacher sidecar. This shouldn't be changed
 +    # Allowed values: string
-+    # Default value: registry.k8s.io/sig-storage/csi-attacher:v4.10.0
-+    image: registry.k8s.io/sig-storage/csi-attacher:v4.10.0
++    # Default value: registry.k8s.io/sig-storage/csi-attacher:v4.13.0
++    image: registry.k8s.io/sig-storage/csi-attacher:v4.13.0
 +
 +  provisioner:
 +    # image: Image to use for provisioner sidecar. This shouldn't be changed
 +    # Allowed values: string
-+    # Default value: registry.k8s.io/sig-storage/csi-provisioner:v6.1.0
-+    image: registry.k8s.io/sig-storage/csi-provisioner:v6.1.0
++    # Default value: registry.k8s.io/sig-storage/csi-provisioner:v6.3.0
++    image: registry.k8s.io/sig-storage/csi-provisioner:v6.3.0
 +
    # replication: allows to configure replication
    # Replication CRDs must be installed before installing driver
    replication:
-@@ -155,6 +145,11 @@ controller:
+@@ -201,6 +193,11 @@ controller:
      # Default value: false
      enabled: false
 
 +    # image: Image to use for dell-csi-replicator sidecar. This shouldn't be changed
 +    # Allowed values: string
-+    # Default value: quay.io/dell/container-storage-modules/dell-csi-replicator:v1.14.0
-+    image: quay.io/dell/container-storage-modules/dell-csi-replicator:v1.14.0
++    # Default value: quay.io/dell/container-storage-modules/dell-csi-replicator:v1.16.0
++    image: quay.io/dell/container-storage-modules/dell-csi-replicator:v1.16.0
 +
      # replicationContextPrefix: prefix to use for naming of resources created by replication feature
      # Allowed values: string
      # Default value: powerflex
-@@ -173,6 +168,11 @@ controller:
+@@ -232,6 +229,11 @@ controller:
      # Default value: None
      enabled: false
 
 +    # image: Image to use for csi-external-health-monitor-controller sidecar. This shouldn't be changed
 +    # Allowed values: string
-+    # Default value: registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.16.0
-+    image: registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.16.0
++    # Default value: registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.18.0
++    image: registry.k8s.io/sig-storage/csi-external-health-monitor-controller:v0.18.0
 +
      # interval: Interval of monitoring volume health condition
      # Allowed values: Number followed by unit (s,m,h)
      # Examples: 60s, 5m, 1h
-@@ -197,6 +197,13 @@ controller:
+@@ -266,6 +268,13 @@ controller:
      # Default value: None
      enabled: true
 
 +    # image: Image to use for snapshotter sidecar. This shouldn't be changed
 +    # Allowed values: string
-+    # Default value: registry.k8s.io/sig-storage/csi-snapshotter:v8.4.0
-+    image: registry.k8s.io/sig-storage/csi-snapshotter:v8.4.0
++    # Default value: registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0
++    image: registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0
 +
 +    deletionPolicy: Delete
 +
    resizer:
      # enabled: Enable/Disable volume expansion feature
      # Allowed values:
-@@ -205,6 +212,11 @@ controller:
+@@ -274,6 +283,11 @@ controller:
      # Default value: None
      enabled: true
 
 +    # image: Image to use for resizer sidecar. This shouldn't be changed
 +    # Allowed values: string
-+    # Default value: registry.k8s.io/sig-storage/csi-resizer:v2.0.0
-+    image: registry.k8s.io/sig-storage/csi-resizer:v2.0.0
++    # Default value: registry.k8s.io/sig-storage/csi-resizer:v2.2.1
++    image: registry.k8s.io/sig-storage/csi-resizer:v2.2.1
 +
    # "controller.nodeSelector" defines what nodes would be selected for pods of controller deployment
    # Leave as blank to use all nodes
    # Allowed values: map of key-value pairs
-@@ -237,6 +249,18 @@ node:
+@@ -306,6 +320,18 @@ node:
      # Default value: None
      enabled: false
 
 +  powerflexSdc:
 +    # image: Image to use for powerflexSdc. This shouldn't be changed
 +    # Allowed values: string
-+    # Default value: quay.io/dell/storage/powerflex/sdc:5.0
-+    image: quay.io/dell/storage/powerflex/sdc:5.0
++    # Default value: quay.io/dell/storage/powerflex/sdc:5.1.0.2
++    image: quay.io/dell/storage/powerflex/sdc:5.1.0.2
 +
 +  registrar:
 +    # image: Image to use for registrar sidecar. This shouldn't be changed
 +    # Allowed values: string
-+    # Default value: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.15.0
-+    image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.15.0
++    # Default value: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.0
++    image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.0
 +
    # "node.nodeSelector" defines what nodes would be selected for pods of node daemonset
    # Leave as blank to use all nodes
    # Allowed values: map of key-value pairs
-@@ -359,11 +383,21 @@ monitor:
- vgsnapshotter:
-   enabled: false
-
-+  # image: Image to use for vg-snapshotter sidecar. This shouldn't be changed
-+  # Allowed values: string
-+  # Default value: quay.io/dell/container-storage-modules/csi-volumegroup-snapshotter:v1.8.1
-+  image: quay.io/dell/container-storage-modules/csi-volumegroup-snapshotter:v1.8.1
-+
- # Podmon is an optional feature under development and tech preview.
- # Enable this feature only after contact support for additional information
+@@ -441,6 +467,11 @@ monitor:
  podmon:
    enabled: false
 
 +  # image: Image to use for podmon. This shouldn't be changed
 +  # Allowed values: string
-+  # Default value: quay.io/dell/container-storage-modules/podmon:v1.15.0
-+  image: quay.io/dell/container-storage-modules/podmon:v1.15.0
++  # Default value: quay.io/dell/container-storage-modules/podmon:v1.17.0
++  image: quay.io/dell/container-storage-modules/podmon:v1.17.0
 +
    controller:
      args:
        - "--csisock=unix:/var/run/csi/csi.sock"
-@@ -393,6 +427,11 @@ podmon:
+@@ -509,6 +540,11 @@ podmon:
  authorization:
    enabled: false
 
 +  # image: Image to use for authorization sidecar. This shouldn't be changed
 +  # Allowed values: string
-+  # Default value: quay.io/dell/container-storage-modules/csm-authorization-sidecar:v2.4.0
-+  image: quay.io/dell/container-storage-modules/csm-authorization-sidecar:v2.4.0
++  # Default value: quay.io/dell/container-storage-modules/csm-authorization-sidecar:v2.6.0
++  image: quay.io/dell/container-storage-modules/csm-authorization-sidecar:v2.6.0
 +
    # proxyHost: hostname of the csm-authorization server
    # Default value: None
    proxyHost:
-@@ -407,3 +446,7 @@ authorization:
+@@ -758,3 +794,7 @@ authorization:
  interfaceNames:
    # worker1: interface1
    # worker2: interface2
@@ -200,5 +188,6 @@ index 3fb7a2b..87086d9 100644
 +storageClasses:
 +
 +secret:
+
 --
 2.34.1

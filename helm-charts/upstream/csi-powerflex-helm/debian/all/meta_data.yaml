@@ -1,15 +1,15 @@
 ---
 debname: csi-powerflex-helm
-debver: 2.16-1
+debver: 2.18-0
 dl_path:
-  name: csi-vxflexos-2.16.1.tar.gz
-  url: https://github.com/dell/helm-charts/archive/csi-vxflexos-2.16.1.tar.gz
-  sha256sum: ba5b54545777b568b50c016c9b0bbcf2cbdd87745c74fcd8ba38052630bd82b6
+  name: csi-vxflexos-2.18.0.tar.gz
+  url: https://github.com/dell/helm-charts/archive/csi-vxflexos-2.18.0.tar.gz
+  sha256sum: f9c9aaa51c02c322b167ae9702ccd1dbf1d3a43e8e87caa4835b4db60c7dbe37
 src_files:
   - csi-powerflex-helm/files/Makefile
 revision:
   dist: $STX_DIST
-  stx_patch: 0
+  stx_patch: 13
   GITREVCOUNT:
-    BASE_SRCREV: 2ada7c5e0994e87370d4d8d6d0716d93231f5e55
+    BASE_SRCREV: 28da69ab6628ce49444f164bbfb4d6c30397ad87
     SRC_DIR: ${MY_REPO}/stx/app-dell-storage/helm-charts/upstream/csi-powerflex-helm

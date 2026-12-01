@@ -8,15 +8,15 @@ following the expected format used by kube_app.
 
 Signed-off-by: Gabriel Przybysz Gonçalves Júnior <gabriel.przybsyzgoncalvesjunior@windriver.com>
 ---
- charts/csi-vxflexos/templates/controller.yaml | 20 +++++++++----------
- charts/csi-vxflexos/templates/node.yaml       | 12 +++++------
+ charts/csi-vxflexos/templates/controller.yaml | 18 +++++++++---------
+ charts/csi-vxflexos/templates/node.yaml       | 14 +++++++-------
  2 files changed, 16 insertions(+), 16 deletions(-)
 
 diff --git a/charts/csi-vxflexos/templates/controller.yaml b/charts/csi-vxflexos/templates/controller.yaml
 index 8c7bf85..163bb8c 100644
 --- a/charts/csi-vxflexos/templates/controller.yaml
 +++ b/charts/csi-vxflexos/templates/controller.yaml
-@@ -220,7 +220,7 @@ spec:
+@@ -224,7 +224,7 @@ spec:
  {{- if hasKey .Values "podmon" }}
  {{- if eq .Values.podmon.enabled true }}
          - name: podmon
@@ -25,7 +25,7 @@ index 8c7bf85..163bb8c 100644
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            args:
              {{- toYaml .Values.podmon.controller.args | nindent 12 }}
-@@ -245,7 +245,7 @@ spec:
+@@ -277,7 +277,7 @@ spec:
  {{- end }}
  {{- end }}
          - name: attacher
@@ -34,7 +34,7 @@ index 8c7bf85..163bb8c 100644
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            args:
              - "--csi-address=$(ADDRESS)"
-@@ -260,7 +260,7 @@ spec:
+@@ -292,7 +292,7 @@ spec:
          {{- if hasKey .Values.controller "replication" }}
          {{- if eq .Values.controller.replication.enabled true}}
          - name: dell-csi-replicator
@@ -43,7 +43,7 @@ index 8c7bf85..163bb8c 100644
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            args:
              - "--csi-address=$(ADDRESS)"
-@@ -286,7 +286,7 @@ spec:
+@@ -341,7 +341,7 @@ spec:
          {{- end }}
          {{- end }}
          - name: provisioner
@@ -52,7 +52,7 @@ index 8c7bf85..163bb8c 100644
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            args:
              - "--csi-address=$(ADDRESS)"
-@@ -318,7 +318,7 @@ spec:
+@@ -373,7 +373,7 @@ spec:
          {{- if hasKey .Values.controller "healthMonitor" }}
          {{- if eq .Values.controller.healthMonitor.enabled true}}
          - name: csi-external-health-monitor-controller
@@ -61,16 +61,7 @@ index 8c7bf85..163bb8c 100644
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            args:
              - "--csi-address=$(ADDRESS)"
-@@ -339,7 +339,7 @@ spec:
- {{- if hasKey .Values "vgsnapshotter" }}
- {{- if eq .Values.vgsnapshotter.enabled true }}
-         - name: vg-snapshotter
--          image: {{ required "Must provide the vgsnapshotter container image." .Values.images.vgsnapshotter.image }}
-+          image: {{ required "Must provide the vgsnapshotter container image." .Values.vgsnapshotter.image }}
-           imagePullPolicy: {{ .Values.imagePullPolicy }}
-           env:
-             - name: ADDRESS
-@@ -352,7 +352,7 @@ spec:
+@@ -394,7 +394,7 @@ spec:
  {{- if hasKey .Values.controller "snapshot" }}
  {{- if eq .Values.controller.snapshot.enabled true }}
          - name: snapshotter
@@ -79,7 +70,7 @@ index 8c7bf85..163bb8c 100644
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            args:
              - "--csi-address=$(ADDRESS)"
-@@ -370,7 +370,7 @@ spec:
+@@ -413,7 +413,7 @@ spec:
  {{- if hasKey .Values.controller "resizer" }}
  {{- if eq .Values.controller.resizer.enabled true }}
          - name: resizer
@@ -88,7 +79,7 @@ index 8c7bf85..163bb8c 100644
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            args:
              - "--csi-address=$(ADDRESS)"
-@@ -387,7 +387,7 @@ spec:
+@@ -431,7 +431,7 @@ spec:
  {{- if hasKey .Values "authorization" }}
  {{- if eq .Values.authorization.enabled true }}
          - name: karavi-authorization-proxy
@@ -97,7 +88,7 @@ index 8c7bf85..163bb8c 100644
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            env:
              - name: PROXY_HOST
-@@ -416,7 +416,7 @@ spec:
+@@ -467,7 +467,7 @@ spec:
  {{- end }}
  {{- end }}
          - name: driver
@@ -110,7 +101,7 @@ diff --git a/charts/csi-vxflexos/templates/node.yaml b/charts/csi-vxflexos/templ
 index 4af3fd2..3ed5608 100644
 --- a/charts/csi-vxflexos/templates/node.yaml
 +++ b/charts/csi-vxflexos/templates/node.yaml
-@@ -141,7 +141,7 @@ spec:
+@@ -147,7 +147,7 @@ spec:
              capabilities:
                add: ["SYS_ADMIN"]
              allowPrivilegeEscalation: true
@@ -119,7 +110,7 @@ index 4af3fd2..3ed5608 100644
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            args:
              {{- toYaml .Values.podmon.node.args | nindent 12 }}
-@@ -183,7 +183,7 @@ spec:
+@@ -217,7 +217,7 @@ spec:
  {{- if hasKey .Values "authorization" }}
  {{- if eq .Values.authorization.enabled true }}
          - name: karavi-authorization-proxy
@@ -128,7 +119,7 @@ index 4af3fd2..3ed5608 100644
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            env:
              - name: PROXY_HOST
-@@ -217,7 +217,7 @@ spec:
+@@ -258,7 +258,7 @@ spec:
              allowPrivilegeEscalation: true
              capabilities:
                add: ["SYS_ADMIN"]
@@ -137,16 +128,16 @@ index 4af3fd2..3ed5608 100644
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            command: [ "/csi-vxflexos.sh" ]
            args:
-@@ -291,7 +291,7 @@ spec:
-               readOnly: true
- {{- end}}
+@@ -449,7 +449,7 @@ spec:
+ {{- end }}
+ {{- end }}
          - name: registrar
 -          image: {{ required "Must provide the CSI registrar container image." .Values.images.registrar.image }}
 +          image: {{ required "Must provide the CSI registrar container image." .Values.node.registrar.image }}
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            args:
              - "--v=5"
-@@ -314,7 +314,7 @@ spec:
+@@ -472,7 +472,7 @@ spec:
          - name: sdc-monitor
            securityContext:
              privileged: true
@@ -155,14 +146,23 @@ index 4af3fd2..3ed5608 100644
            imagePullPolicy: {{ .Values.imagePullPolicy }}
            env:
              {{ if eq .Values.monitor.hostPID true }}
-@@ -354,7 +354,7 @@ spec:
+@@ -505,7 +505,7 @@ spec:
+       {{- if or (not (hasKey (.Values.node.sdc) "enabled")) (eq .Values.node.sdc.enabled true) }}
+       initContainers:
+         - name: mdm-container
+-          image: "{{ required "Must provide the driver image repository." .Values.images.driver.image }}"
++          image: "{{ required "Must provide the driver image repository." .Values.driver.image }}"
+           imagePullPolicy: {{ .Values.imagePullPolicy }}
+           command: ["/csi-vxflexos.sh"]
+           args:
+@@ -533,7 +533,7 @@ spec:
          - name: sdc
            securityContext:
              privileged: true
 -          image: {{ required "Must provide the PowerFlex SDC container image." .Values.images.powerflexSdc.image }}
 +          image: {{ required "Must provide the PowerFlex SDC container image." .Values.node.powerflexSdc.image }}
            imagePullPolicy: {{ .Values.imagePullPolicy }}
-           env:
-             {{- if eq .Values.node.sdc.sdcSFTPRepo.enabled true }}
+           command:
+             - "/bin/sh"
 --
 2.34.1

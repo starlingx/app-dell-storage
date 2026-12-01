@@ -8,32 +8,45 @@ add the app.starlingx.io/component label in all pods.
 The strategy was needed changing because in the reapply the old replicasets
 were not being deleted. The default value was rollingUpdate.
 In this case, it doesn't effect functionality.
+The guard on controllerCount is kept for Recreate. A single controller
+keeps type RollingUpdate with maxSurge 0 and maxUnavailable 1, so the
+old pod stops before the new one is scheduled and the required
+anti-affinity on the host name cannot hold the upgrade Pending. No
+switch of strategy type is needed on a live release: server-side apply
+rejects it (spec.strategy.rollingUpdate may not be specified when
+strategy type is Recreate).
 
 Signed-off-by: Alyson Deives Pereira <alyson.deivespereira@windriver.com>
 ---
- charts/csi-vxflexos/templates/controller.yaml | 4 ++--
+ charts/csi-vxflexos/templates/controller.yaml | 10 ++++++++--
  charts/csi-vxflexos/templates/node.yaml       | 1 +
  charts/csi-vxflexos/values.yaml               | 3 +++
- 3 files changed, 6 insertions(+), 2 deletions(-)
+ 3 files changed, 12 insertions(+), 2 deletions(-)
 
 diff --git a/charts/csi-vxflexos/templates/controller.yaml b/charts/csi-vxflexos/templates/controller.yaml
 index 196fc68..40f0b87 100644
 --- a/charts/csi-vxflexos/templates/controller.yaml
 +++ b/charts/csi-vxflexos/templates/controller.yaml
-@@ -182,8 +182,7 @@ metadata:
+@@ -188,8 +188,13 @@ metadata:
  spec:
  {{- if gt (int .Values.controller.controllerCount) 1 }}
    strategy:
 -    rollingUpdate:
 -      maxUnavailable:  1
 +    type: Recreate
++{{- else }}
++  strategy:
++    type: RollingUpdate
++    rollingUpdate:
++      maxSurge: 0
++      maxUnavailable: 1
  {{- end }}
    selector:
      matchLabels:
-@@ -198,6 +197,7 @@ spec:
-         vg-snapshotter-enabled: "false"
-       {{- end }}
+@@ -200,6 +205,7 @@ spec:
+       labels:
          name: {{ .Release.Name }}-controller
+         app: {{ .Release.Name }}-controller
 +        app.starlingx.io/component: {{ ternary "application" "platform" .Values.labels.isApplication }}
        annotations:
          kubectl.kubernetes.io/default-container: "driver"
@@ -42,7 +55,7 @@ diff --git a/charts/csi-vxflexos/templates/node.yaml b/charts/csi-vxflexos/templ
 index 198285a..da48789 100644
 --- a/charts/csi-vxflexos/templates/node.yaml
 +++ b/charts/csi-vxflexos/templates/node.yaml
-@@ -119,6 +119,7 @@ spec:
+@@ -118,6 +118,7 @@ spec:
      metadata:
        labels:
          app: {{ .Release.Name }}-node
@@ -54,7 +67,7 @@ diff --git a/charts/csi-vxflexos/values.yaml b/charts/csi-vxflexos/values.yaml
 index e7e4b9b..48e2308 100644
 --- a/charts/csi-vxflexos/values.yaml
 +++ b/charts/csi-vxflexos/values.yaml
-@@ -452,6 +452,9 @@ csm:
+@@ -800,6 +800,9 @@ csm:
    replication: false
    authorization: false
 
